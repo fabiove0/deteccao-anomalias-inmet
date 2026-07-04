@@ -1,0 +1,10 @@
+precisao,recall,f1,verdadeiros_positivos,falsos_positivos,falsos_negativos,verdadeiros_negativos,anomalias_detectadas,cenario,algoritmo,parametros,tempo_segundos
+"0,3764705882352941","0,47761194029850745","0,42105263157894735",32,53,35,726,85,cenario_1_meteorologico,Isolation Forest,"{'max_samples': 0.5, 'contamination': 0.05}","0,5116467130028468"
+"0,3088235294117647","0,31343283582089554","0,3111111111111111",21,47,46,732,68,cenario_1_meteorologico,LOF,"{'n_neighbors': 100, 'contamination': 0.05}","0,32751437700062525"
+"0,3492063492063492","0,6567164179104478","0,45595854922279794",44,82,23,697,126,cenario_1_meteorologico,Z-score,{'limiar': 2.5},"0,0006083490006858483"
+"0,336","0,6268656716417911","0,4375",42,83,25,696,125,cenario_2_temporal,Isolation Forest,"{'max_samples': 'auto', 'contamination': 0.1}","0,5234505330008687"
+"0,23622047244094488","0,44776119402985076","0,30927835051546393",30,97,37,682,127,cenario_2_temporal,LOF,"{'n_neighbors': 100, 'contamination': 0.1}","0,46796969500064733"
+"0,3492063492063492","0,6567164179104478","0,45595854922279794",44,82,23,697,126,cenario_2_temporal,Z-score,{'limiar': 2.5},"0,0004400590005388949"
+"0,2926829268292683","0,5373134328358209","0,37894736842105264",36,87,31,692,123,cenario_3_historico,Isolation Forest,"{'max_samples': 'auto', 'contamination': 0.1}","0,4615240189996257"
+"0,19047619047619047","0,29850746268656714","0,23255813953488372",20,85,47,694,105,cenario_3_historico,LOF,"{'n_neighbors': 100, 'contamination': 0.1}","0,10395205299937516"
+"0,2026431718061674","0,6865671641791045","0,3129251700680272",46,181,21,598,227,cenario_3_historico,Z-score,{'limiar': 2.5},"0,0005613389985228423"

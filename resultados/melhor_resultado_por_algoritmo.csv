@@ -1,0 +1,4 @@
+algoritmo,cenario_nome,parametros,precisao,recall,f1,verdadeiros_positivos,falsos_positivos,falsos_negativos,tempo_segundos
+Isolation Forest,Temporal,"{'max_samples': 'auto', 'contamination': 0.1}","0,4153846153846154","0,5510204081632653","0,4736842105263157",27,38,22,"0,4032134770022821"
+Z-score,Temporal,{'limiar': 2.5},"0,3578947368421052","0,6938775510204082","0,4722222222222222",34,61,15,"0,000293466997391"
+LOF,Meteorológico,"{'n_neighbors': 100, 'contamination': 0.05}","0,217391304347826","0,1020408163265306","0,1388888888888889",5,18,44,"0,4098266370019701"

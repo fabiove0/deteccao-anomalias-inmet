@@ -1,0 +1,47 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Variáveis de ambiente e logs
+.env
+.env.*
+*.log
+
+# Dados brutos e arquivos intermediários
+# Os CSVs originais do INMET podem ser grandes e não devem ir para o GitHub.
+data/raw/
+data/interim/
+data/processed/
+
+# Banco local DuckDB
+*.duckdb
+*.duckdb.wal
+*.db
+*.db-wal
+
+# Exportações temporárias de notebooks
+notebooks/*.html
+
+# Arquivos temporários do LibreOffice/Word
+~$*.docx
+~$*.xlsx
+~$*.pptx
