@@ -2,14 +2,27 @@ from pathlib import Path
 import duckdb
 
 
+def ler_texto(arquivo):
+    """Lê o arquivo tentando UTF-8 primeiro e, se falhar, Latin-1."""
+    bruto = arquivo.read_bytes()
+
+    try:
+        return bruto.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return bruto.decode("latin-1")
+
+
 def extract(pasta):
     pasta = Path(pasta)
     pasta_utf8 = pasta / "utf8"
 
     pasta_utf8.mkdir(exist_ok=True)
 
-    arquivos = list(pasta.glob("*.csv"))
-    arquivos += list(pasta.glob("*.CSV"))
+    # Evita duplicar arquivos em sistemas que não diferenciam .csv de .CSV
+    arquivos = sorted(
+        a for a in pasta.iterdir()
+        if a.is_file() and a.suffix.lower() == ".csv"
+    )
 
     print(f"{len(arquivos)} arquivos encontrados.")
 
@@ -18,13 +31,12 @@ def extract(pasta):
     for arquivo in arquivos:
         destino = pasta_utf8 / arquivo.name
 
-        texto = arquivo.read_text(
-            encoding="latin-1"
-        )
+        texto = ler_texto(arquivo)
 
         destino.write_text(
             texto,
-            encoding="utf-8"
+            encoding="utf-8",
+            newline=""
         )
 
         arquivos_convertidos.append(str(destino))
@@ -35,9 +47,11 @@ def extract(pasta):
         skiprows=8,
         header=True,
         all_varchar=True,
-        union_by_name=True
+        union_by_name=True,
+        null_padding=True
     ).df()
 
     print("Extração concluída.")
+    print(f"Linhas lidas: {len(df)}")
 
     return df
