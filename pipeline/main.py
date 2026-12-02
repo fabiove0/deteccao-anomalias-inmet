@@ -7,8 +7,6 @@ df = extract("/home/fabio/tcc/deteccao-anomalias-inmet/dados")
 
 df = transform(df)
 
-#df = create_features(df)
-
-#load(df)
+load(df)
 
 print("Pipeline concluído.")

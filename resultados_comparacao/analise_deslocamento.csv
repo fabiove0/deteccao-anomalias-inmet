@@ -1,0 +1,37 @@
+experimento,cenario,algoritmo,divisao,pct_acima_p95_treino
+Principal,1,Isolation Forest,validacao,10.506329113924052
+Principal,1,Isolation Forest,teste,8.727272727272728
+Principal,1,LOF,validacao,6.455696202531645
+Principal,1,LOF,teste,2.909090909090909
+Principal,1,Z-score,validacao,4.430379746835443
+Principal,1,Z-score,teste,1.6363636363636365
+Principal,2,Isolation Forest,validacao,9.746835443037975
+Principal,2,Isolation Forest,teste,7.636363636363637
+Principal,2,LOF,validacao,8.10126582278481
+Principal,2,LOF,teste,5.454545454545454
+Principal,2,Z-score,validacao,4.430379746835443
+Principal,2,Z-score,teste,1.6363636363636365
+Principal,3,Isolation Forest,validacao,12.784810126582277
+Principal,3,Isolation Forest,teste,8.0
+Principal,3,LOF,validacao,5.443037974683544
+Principal,3,LOF,teste,2.181818181818182
+Principal,3,Z-score,validacao,3.2911392405063293
+Principal,3,Z-score,teste,0.7272727272727273
+Controle,1,Isolation Forest,validacao,3.898305084745763
+Controle,1,Isolation Forest,teste,2.93040293040293
+Controle,1,LOF,validacao,3.2203389830508473
+Controle,1,LOF,teste,3.1135531135531136
+Controle,1,Z-score,validacao,4.067796610169491
+Controle,1,Z-score,teste,4.029304029304029
+Controle,2,Isolation Forest,validacao,5.084745762711865
+Controle,2,Isolation Forest,teste,3.47985347985348
+Controle,2,LOF,validacao,4.067796610169491
+Controle,2,LOF,teste,2.93040293040293
+Controle,2,Z-score,validacao,4.067796610169491
+Controle,2,Z-score,teste,4.029304029304029
+Controle,3,Isolation Forest,validacao,5.084745762711865
+Controle,3,Isolation Forest,teste,3.8461538461538463
+Controle,3,LOF,validacao,5.084745762711865
+Controle,3,LOF,teste,2.93040293040293
+Controle,3,Z-score,validacao,5.2542372881355925
+Controle,3,Z-score,teste,3.8461538461538463

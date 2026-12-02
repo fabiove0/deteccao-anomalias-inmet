@@ -1,0 +1,19 @@
+experimento,cenario,par,spearman,sobreposicao_topo
+Principal,1,Isolation Forest x LOF,0.7890387616608199,0.7475247524752475
+Principal,1,Isolation Forest x Z-score,0.886945807150456,0.806930693069307
+Principal,1,LOF x Z-score,0.7232072177758897,0.7277227722772277
+Principal,2,Isolation Forest x LOF,0.7474251845761173,0.6683168316831684
+Principal,2,Isolation Forest x Z-score,0.792822622614452,0.7871287128712872
+Principal,2,LOF x Z-score,0.4675324929354448,0.5693069306930693
+Principal,3,Isolation Forest x LOF,0.8021199048291369,0.7227722772277227
+Principal,3,Isolation Forest x Z-score,0.8309489240305032,0.801980198019802
+Principal,3,LOF x Z-score,0.7532027641892277,0.7475247524752475
+Controle,1,Isolation Forest x LOF,0.9109046531014562,0.78
+Controle,1,Isolation Forest x Z-score,0.9142346794914216,0.73
+Controle,1,LOF x Z-score,0.836310645733779,0.63
+Controle,2,Isolation Forest x LOF,0.7651925385383949,0.68
+Controle,2,Isolation Forest x Z-score,0.8101609980143125,0.68
+Controle,2,LOF x Z-score,0.6661794129370845,0.57
+Controle,3,Isolation Forest x LOF,0.8479319784587885,0.7
+Controle,3,Isolation Forest x Z-score,0.8429656295736235,0.77
+Controle,3,LOF x Z-score,0.7122732253217393,0.76

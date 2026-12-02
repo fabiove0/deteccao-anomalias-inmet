@@ -1,0 +1,63 @@
+"""Roda todas as etapas depois do pipeline ETL, na ordem certa, com um único comando.
+ 
+    python pipeline/rodar_experimentos.py
+ 
+Pré-requisito: a tabela horária já carregada no DuckDB (main.py do ETL).
+ 
+Etapas:
+  1. daily.py                   -> tabela base_diaria + relatorio_base_diaria.txt
+  2. experimentos.py            -> resultados/
+  3. graficos.py                -> resultados/figuras/
+  4. daily_controle.py          -> tabela base_diaria_controle + relatorio_base_diaria_controle.txt
+  5. experimentos_controle.py   -> resultados_controle/
+  6. graficos.py (controle)     -> resultados_controle/figuras/
+  7. comparar.py                -> resultados_comparacao/
+  8. analises_complementares.py -> resultados_comparacao/ (figuras 19 a 22 e tabelas analise_*)
+ 
+Cada etapa roda separada (como se você digitasse o comando), e o processo para na
+primeira que der erro. Rodar de novo substitui os arquivos anteriores; como as
+sementes são fixas, os números saem iguais.
+"""
+import subprocess
+import sys
+import time
+from pathlib import Path
+ 
+PASTA_PIPELINE = Path(__file__).resolve().parent
+RAIZ = PASTA_PIPELINE.parent
+ 
+ETAPAS = [
+    ("Base diária (principal)", ["daily.py"]),
+    ("Experimentos (principal)", ["experimentos.py"]),
+    ("Gráficos (principal)", ["graficos.py", str(RAIZ / "resultados")]),
+    ("Base diária (controle)", ["daily_controle.py"]),
+    ("Experimentos (controle)", ["experimentos_controle.py"]),
+    ("Gráficos (controle)", ["graficos.py", str(RAIZ / "resultados_controle")]),
+    ("Comparação principal x controle", ["comparar.py"]),
+    ("Análises complementares", ["analises_complementares.py"]),
+]
+ 
+ 
+def main():
+    inicio = time.time()
+    for i, (nome, comando) in enumerate(ETAPAS, start=1):
+        print(f"\n{'=' * 70}\n[{i}/{len(ETAPAS)}] {nome}\n{'=' * 70}", flush=True)
+        t0 = time.time()
+        script = PASTA_PIPELINE / comando[0]
+        resultado = subprocess.run([sys.executable, str(script), *comando[1:]], cwd=RAIZ)
+        if resultado.returncode != 0:
+            print(f"\nERRO na etapa {i} ({nome}). As etapas seguintes não foram executadas.")
+            sys.exit(resultado.returncode)
+        print(f"-> concluída em {time.time() - t0:.0f} s", flush=True)
+ 
+    print(f"\n{'=' * 70}")
+    print(f"Tudo concluído em {time.time() - inicio:.0f} s. Resultados em:")
+    for pasta in ("resultados", "resultados_controle", "resultados_comparacao"):
+        print(f"  {RAIZ / pasta}")
+    print("Relatórios da base diária na pasta do projeto:")
+    print("  relatorio_base_diaria.txt e relatorio_base_diaria_controle.txt")
+ 
+ 
+if __name__ == "__main__":
+    main()
+ 

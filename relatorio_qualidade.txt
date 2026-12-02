@@ -8,8 +8,7 @@ Timestamps duplicados removidos: 0
 
 --- Verificação de colunas ---
 Todas as colunas obrigatórias estão presentes.
-ATENÇÃO: colunas não reconhecidas (possível nome não unificado): ['pressao_atmosferica_max.na_hora_ant._aut_mb', 'pressao_atmosferica_min._na_hora_ant._aut_mb', 'temperatura_maxima_na_hora_ant._aut_c', 'temperatura_minima_na_hora_ant._aut_c', 'temperatura_orvalho_max._na_hora_ant._aut_c', 'temperatura_orvalho_min._na_hora_ant._aut_c', 'umidade_rel._max._na_hora_ant._aut_%', 'umidade_rel._min._na_hora_ant._aut_%']
-
+Nenhuma coluna inesperada.
 
 % de valores válidos por ano (antes da reindexação):
            precipitacao_mm  temperatura_ar_c  umidade_relativa_pct  pressao_estacao_hpa  velocidade_vento_ms  rajada_vento_ms
@@ -67,6 +66,9 @@ Total de horas esperadas: 201624 | ausentes: 0 (0.00%)
 
 --- Controle de qualidade ---
 QC1 temperatura fora de [0, 50] °C: 0
+Empty DataFrame
+Columns: [timestamp, temperatura_ar_c, anterior]
+Index: []
 QC2 umidade fora de [5, 100] %: 0
 QC3 velocidade do vento > rajada (horas afetadas): 0
 QC4 variação de temperatura > 15 °C em 1 h: 3

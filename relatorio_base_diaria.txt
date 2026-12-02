@@ -1,0 +1,119 @@
+RELATÓRIO DA BASE DIÁRIA
+Período: 2003-01-01 a 2025-12-31 (dia UTC)
+Regra de completude: >= 18 h em cada uma das 6 variáveis
+Janelas móveis: mínimo de 7 dias válidos entre os 7 anteriores
+
+1) Retenção de dias por ano
+      dias_calendario  dias_validos  dias_usaveis_cen3  % validos  % usaveis
+data                                                                        
+2003              365           339                330       92.9       90.4
+2004              366           366                361      100.0       98.6
+2005              365           350                294       95.9       80.5
+2006              365           286                221       78.4       60.5
+2007              365           315                297       86.3       81.4
+2008              366           246                215       67.2       58.7
+2009              365            46                 14       12.6        3.8
+2010              365            93                 79       25.5       21.6
+2011              365           180                147       49.3       40.3
+2012              366           363                356       99.2       97.3
+2013              365           364                357       99.7       97.8
+2014              365           190                165       52.1       45.2
+2015              365           290                283       79.5       77.5
+2016              366           322                307       88.0       83.9
+2017              365           308                283       84.4       77.5
+2018              365           336                263       92.1       72.1
+2019              365           231                197       63.3       54.0
+2020              366           365                358       99.7       97.8
+2021              365           357                336       97.8       92.1
+2022              365           284                256       77.8       70.1
+2023              365           205                198       56.2       54.2
+2024              366           359                324       98.1       88.5
+2025              365           301                226       82.5       61.9
+
+2) Retenção por divisão (dias usáveis = válidos + atributos do Cenário 3 calculáveis)
+           dias_calendario  dias_validos  dias_usaveis  % usaveis
+split                                                            
+treino                6575          4990          4527       68.9
+validacao             1095           846           790       72.1
+teste                  731           660           550       75.2
+
+3) Sensibilidade ao mínimo de dias válidos na janela de 7 dias (dias usáveis)
+split       treino  validacao  teste
+min 7 de 7    4527        790    550
+min 6 de 7    4672        818    623
+min 5 de 7    4749        826    631
+min 4 de 7    4794        829    635
+
+4) Dias válidos por mês do calendário no período de referência (2003-2020)
+     dias_ref  dias_chuvosos_ref
+mes                             
+1         422                212
+2         383                198
+3         422                183
+4         406                115
+5         407                 43
+6         422                 17
+7         450                 12
+8         419                 15
+9         386                 40
+10        452                115
+11        406                149
+12        415                171
+Mês com menos dias: 2 (383); com mais: 10 (452)
+ATENÇÃO: meses com menos de 30 dias chuvosos para estimar o percentil: [6, 7, 8]
+
+5) Limiares mensais (referência 2003-2020)
+     q95_precip  q95_tmax  q05_tmin  q05_umin  q95_rajada
+mes                                                      
+1         37.27     35.39     21.90     39.00       13.37
+2         47.43     34.80     21.80     40.00       12.89
+3         44.58     35.30     21.80     37.00       12.80
+4         40.78     35.40     19.80     37.00       12.85
+5         58.12     34.50     15.10     29.00       10.87
+6         26.04     34.60     15.60     23.05       10.40
+7         32.31     35.66     12.90     17.00       11.10
+8         15.58     38.50     12.99     13.00       11.41
+9         22.62     39.80     15.40     12.00       12.45
+10        51.00     39.15     20.50     22.00       15.39
+11        52.28     37.10     21.70     29.00       14.88
+12        45.80     35.53     21.80     34.00       13.43
+
+6) Prevalência do rótulo nos dias usáveis (%)
+           dias  eventos  % eventos
+split                              
+treino     4527      865      19.11
+validacao   790      302      38.23
+teste       550      202      36.73
+
+   Contribuição de cada condição (% dos dias usáveis que a satisfazem)
+           cond_precip  cond_tmax  cond_tmin  cond_umin  cond_rajada
+split                                                               
+treino            1.33       5.41       5.37       5.92         5.17
+validacao         0.51      22.53       4.18      23.54         3.80
+teste             0.00      26.36       1.82      24.36         2.73
+
+7) Mediana anual da pressão usada na normalização (hPa)
+data
+2003    994.0
+2004    993.2
+2005    993.1
+2006    993.5
+2007    993.1
+2008    992.7
+2009    992.7
+2010    994.2
+2011    983.7
+2012    984.0
+2013    984.3
+2014    985.2
+2015    984.9
+2016    984.6
+2017    984.7
+2018    984.5
+2019    985.8
+2020    990.3
+2021    990.4
+2022    990.9
+2023    990.4
+2024    990.4
+2025    991.2

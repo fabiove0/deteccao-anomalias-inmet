@@ -297,6 +297,7 @@ def transform(df):
 
     df = df.drop(columns=colunas_lixo, errors="ignore")
     df = df.drop(columns=["data_yyyy-mm-dd"], errors="ignore")
+    df = df.drop(columns=[c for c in df.columns if "hora_ant" in c])
     df = df.dropna(axis=1, how="all")
 
     # =====================================

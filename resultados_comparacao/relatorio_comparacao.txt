@@ -1,0 +1,117 @@
+COMPARAÇÃO: EXPERIMENTO PRINCIPAL x EXPERIMENTO DE CONTROLE
+
+Principal: treino 2003-2020 (prevalência 19.1%); validacao 2021-2023 (prevalência 38.2%); teste 2024-2025 (prevalência 36.7%)
+
+Controle: treino 2003-2014 (prevalência 19.7%); validacao 2015-2016 (prevalência 21.5%); teste 2017-2018 (prevalência 18.3%)
+
+Atenção: a PR-AUC depende da prevalência. Compare principalmente o ganho (lift = PR-AUC / prevalência)
+e a ORDEM dos métodos dentro de cada cenário.
+
+1) PR-AUC no teste
+experimento               Controle  Principal
+cenario algoritmo                            
+1       isolation_forest     0.521      0.561
+        lof                  0.505      0.461
+        zscore               0.581      0.512
+2       isolation_forest     0.563      0.642
+        lof                  0.498      0.577
+        zscore               0.580      0.504
+3       isolation_forest     0.472      0.548
+        lof                  0.411      0.469
+        zscore               0.464      0.466
+
+2) Ganho sobre o acaso no teste (lift)
+experimento               Controle  Principal
+cenario algoritmo                            
+1       isolation_forest      2.85       1.53
+        lof                   2.75       1.26
+        zscore                3.17       1.39
+2       isolation_forest      3.07       1.75
+        lof                   2.72       1.57
+        zscore                3.17       1.37
+3       isolation_forest      2.58       1.49
+        lof                   2.24       1.28
+        zscore                2.53       1.27
+
+3) Posição de cada método dentro do cenário (1 = melhor PR-AUC no teste)
+experimento               Controle  Principal
+cenario algoritmo                            
+1       isolation_forest       2.0        1.0
+        lof                    3.0        3.0
+        zscore                 1.0        2.0
+2       isolation_forest       2.0        1.0
+        lof                    3.0        2.0
+        zscore                 1.0        3.0
+3       isolation_forest       1.0        1.0
+        lof                    3.0        2.0
+        zscore                 2.0        3.0
+
+4) Efeito dos cenários no teste (diferença de PR-AUC)
+   Principal: C2-C1 = Isolation Forest +0.081, LOF +0.116, Z-score -0.008 | C3-C2 = Isolation Forest -0.094, LOF -0.108, Z-score -0.038
+   Controle: C2-C1 = Isolation Forest +0.041, LOF -0.007, Z-score -0.001 | C3-C2 = Isolation Forest -0.091, LOF -0.087, Z-score -0.116
+
+5) Precisão, revocação, F1 e % de alarmes no teste
+                                      precisao  revocacao     f1  pct_alarmes
+experimento cenario algoritmo                                                
+Principal   1       zscore               0.434      0.827  0.569        0.700
+                    isolation_forest     0.438      0.906  0.590        0.760
+                    lof                  0.400      0.975  0.567        0.896
+            2       zscore               0.422      0.787  0.549        0.685
+                    isolation_forest     0.490      0.866  0.626        0.649
+                    lof                  0.518      0.559  0.538        0.396
+            3       zscore               0.458      0.564  0.506        0.453
+                    isolation_forest     0.441      0.891  0.590        0.742
+                    lof                  0.382      0.975  0.549        0.938
+Controle    1       zscore               0.462      0.610  0.526        0.242
+                    isolation_forest     0.401      0.630  0.490        0.288
+                    lof                  0.414      0.550  0.472        0.244
+            2       zscore               0.462      0.610  0.526        0.242
+                    isolation_forest     0.492      0.650  0.560        0.242
+                    lof                  0.413      0.520  0.460        0.231
+            3       zscore               0.353      0.720  0.474        0.374
+                    isolation_forest     0.327      0.720  0.450        0.403
+                    lof                  0.330      0.630  0.433        0.350
+
+6) Isolation Forest com outras sementes (PR-AUC no teste)
+                      mean    std    min    max
+experimento cenario                            
+Controle    1        0.515  0.009  0.502  0.527
+            2        0.524  0.027  0.498  0.561
+            3        0.473  0.012  0.456  0.486
+Principal   1        0.560  0.006  0.551  0.568
+            2        0.611  0.014  0.594  0.625
+            3        0.547  0.027  0.512  0.582
+
+7) Incerteza das diferenças de PR-AUC no teste (bootstrap por meses, 1000 repetições, intervalo de 95%)
+   'confiavel' = o intervalo não inclui zero
+experimento                        comparacao        algoritmo  diferenca  ic95_inf  ic95_sup  diferenca_confiavel
+  Principal   Cenário 2 - Cenário 1 (sazonal) Isolation Forest      0.081     0.044     0.124                 True
+  Principal Cenário 3 - Cenário 2 (histórico) Isolation Forest     -0.094    -0.130    -0.040                 True
+  Principal   Cenário 2 - Cenário 1 (sazonal)              LOF      0.116     0.023     0.217                 True
+  Principal Cenário 3 - Cenário 2 (histórico)              LOF     -0.108    -0.177    -0.035                 True
+  Principal   Cenário 2 - Cenário 1 (sazonal)          Z-score     -0.008    -0.019    -0.002                 True
+  Principal Cenário 3 - Cenário 2 (histórico)          Z-score     -0.038    -0.085     0.011                False
+  Principal            Isolation Forest - LOF        Cenário 1      0.100     0.035     0.164                 True
+  Principal        Isolation Forest - Z-score        Cenário 1      0.050    -0.016     0.095                False
+  Principal                     LOF - Z-score        Cenário 1     -0.051    -0.118     0.001                False
+  Principal            Isolation Forest - LOF        Cenário 2      0.066    -0.066     0.183                False
+  Principal        Isolation Forest - Z-score        Cenário 2      0.139     0.083     0.186                 True
+  Principal                     LOF - Z-score        Cenário 2      0.073    -0.066     0.219                False
+  Principal            Isolation Forest - LOF        Cenário 3      0.080     0.005     0.160                 True
+  Principal        Isolation Forest - Z-score        Cenário 3      0.083     0.040     0.126                 True
+  Principal                     LOF - Z-score        Cenário 3      0.003    -0.055     0.055                False
+   Controle   Cenário 2 - Cenário 1 (sazonal) Isolation Forest      0.041     0.010     0.071                 True
+   Controle Cenário 3 - Cenário 2 (histórico) Isolation Forest     -0.091    -0.156    -0.036                 True
+   Controle   Cenário 2 - Cenário 1 (sazonal)              LOF     -0.007    -0.026     0.011                False
+   Controle Cenário 3 - Cenário 2 (histórico)              LOF     -0.087    -0.139    -0.022                 True
+   Controle   Cenário 2 - Cenário 1 (sazonal)          Z-score     -0.001    -0.005     0.001                False
+   Controle Cenário 3 - Cenário 2 (histórico)          Z-score     -0.116    -0.184    -0.039                 True
+   Controle            Isolation Forest - LOF        Cenário 1      0.017    -0.064     0.083                False
+   Controle        Isolation Forest - Z-score        Cenário 1     -0.060    -0.126     0.014                False
+   Controle                     LOF - Z-score        Cenário 1     -0.077    -0.134    -0.005                 True
+   Controle            Isolation Forest - LOF        Cenário 2      0.065    -0.029     0.136                False
+   Controle        Isolation Forest - Z-score        Cenário 2     -0.017    -0.092     0.065                False
+   Controle                     LOF - Z-score        Cenário 2     -0.083    -0.141    -0.010                 True
+   Controle            Isolation Forest - LOF        Cenário 3      0.061    -0.024     0.108                False
+   Controle        Isolation Forest - Z-score        Cenário 3      0.008    -0.063     0.058                False
+   Controle                     LOF - Z-score        Cenário 3     -0.053    -0.094    -0.003                 True
